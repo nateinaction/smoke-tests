@@ -1,0 +1,155 @@
+input:
+    job:
+        command: update
+        package-manager: wordpress
+        allowed-updates:
+            - update-type: all
+        ignore-conditions:
+            - dependency-name: hello-dolly
+              source: tests/smoke-wordpress.yaml
+              version-requirement: '>1.7.2'
+            - dependency-name: twentytwentyfive
+              source: tests/smoke-wordpress.yaml
+              version-requirement: '>1.5'
+        source:
+            provider: github
+            repo: dependabot/smoke-tests
+            directory: /wordpress
+            commit: 986e34d8765ffeb1ec391a4847faa80885bbe296
+    credentials:
+        - host: github.com
+          password: $LOCAL_GITHUB_ACCESS_TOKEN
+          type: git_source
+          username: x-access-token
+output:
+    - type: update_dependency_list
+      expect:
+        data:
+            dependencies:
+                - name: hello-dolly
+                  requirements:
+                    - file: plugins/hello-dolly/hello.php
+                      groups:
+                        - plugins
+                      requirement: "1.7.1"
+                      source:
+                        type: plugin
+                  version: "1.7.1"
+                - name: twentytwentyfive
+                  requirements:
+                    - file: themes/twentytwentyfive/style.css
+                      groups:
+                        - themes
+                      requirement: "1.4"
+                      source:
+                        type: theme
+                  version: "1.4"
+            dependency_files:
+                - /wordpress/plugins/hello-dolly/hello.php
+                - /wordpress/themes/twentytwentyfive/style.css
+    - type: create_pull_request
+      expect:
+        data:
+            base-commit-sha: 986e34d8765ffeb1ec391a4847faa80885bbe296
+            dependencies:
+                - name: hello-dolly
+                  previous-requirements:
+                    - file: plugins/hello-dolly/hello.php
+                      groups:
+                        - plugins
+                      requirement: "1.7.1"
+                      source:
+                        type: plugin
+                  previous-version: "1.7.1"
+                  requirements:
+                    - file: plugins/hello-dolly/hello.php
+                      groups:
+                        - plugins
+                      requirement: "1.7.2"
+                      source:
+                        type: plugin
+                  version: "1.7.2"
+                  directory: /wordpress
+            updated-dependency-files:
+                - content: |
+                    <?php
+                    /**
+                     * @package Hello_Dolly
+                     * @version 1.7.1
+                     */
+                    /*
+                    Plugin Name: Hello Dolly
+                    Plugin URI: http://wordpress.org/plugins/hello-dolly/
+                    Description: This is not just a plugin, it symbolizes the hope and enthusiasm of an entire generation summed up in two words sung most famously by Louis Armstrong: Hello, Dolly. When activated you will randomly see a lyric from <cite>Hello, Dolly</cite> in the upper right of your admin screen on every page.
+                    Author: Matt Mullenweg
+                    Version: 1.7.2
+                    Author URI: http://ma.tt/
+                    */
+                  content_encoding: utf-8
+                  deleted: false
+                  directory: /wordpress
+                  name: plugins/hello-dolly/hello.php
+                  operation: update
+                  support_file: false
+                  type: file
+            pr-title: Bump hello-dolly from 1.7.1 to 1.7.2
+            commit-message: |-
+                Bump hello-dolly from 1.7.1 to 1.7.2
+
+                Bumps hello-dolly from 1.7.1 to 1.7.2.
+    - type: create_pull_request
+      expect:
+        data:
+            base-commit-sha: 986e34d8765ffeb1ec391a4847faa80885bbe296
+            dependencies:
+                - name: twentytwentyfive
+                  previous-requirements:
+                    - file: themes/twentytwentyfive/style.css
+                      groups:
+                        - themes
+                      requirement: "1.4"
+                      source:
+                        type: theme
+                  previous-version: "1.4"
+                  requirements:
+                    - file: themes/twentytwentyfive/style.css
+                      groups:
+                        - themes
+                      requirement: "1.5"
+                      source:
+                        type: theme
+                  version: "1.5"
+                  directory: /wordpress
+            updated-dependency-files:
+                - content: |
+                    /*
+                    Theme Name: Twenty Twenty-Five
+                    Theme URI: https://wordpress.org/themes/twentytwentyfive/
+                    Author: the WordPress team
+                    Author URI: https://wordpress.org
+                    Description: Twenty Twenty-Five emphasizes simplicity and adaptability. It offers flexible design options, supported by a variety of patterns for different page types, such as services and landing pages, making it ideal for building personal blogs, professional portfolios, online magazines, or business websites. Its templates cater to various blog styles, from text-focused to image-heavy layouts. Additionally, it supports international typography and diverse color palettes, ensuring accessibility and customization for users worldwide.
+                    Requires at least: 6.7
+                    Tested up to: 7.0
+                    Requires PHP: 7.2
+                    Version: 1.5
+                    License: GNU General Public License v2 or later
+                    License URI: http://www.gnu.org/licenses/gpl-2.0.html
+                    Text Domain: twentytwentyfive
+                    Tags: one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, accessibility-ready, blog, portfolio, news
+                    */
+                  content_encoding: utf-8
+                  deleted: false
+                  directory: /wordpress
+                  name: themes/twentytwentyfive/style.css
+                  operation: update
+                  support_file: false
+                  type: file
+            pr-title: Bump twentytwentyfive from 1.4 to 1.5
+            commit-message: |-
+                Bump twentytwentyfive from 1.4 to 1.5
+
+                Bumps twentytwentyfive from 1.4 to 1.5.
+    - type: mark_as_processed
+      expect:
+        data:
+            base-commit-sha: 986e34d8765ffeb1ec391a4847faa80885bbe296
