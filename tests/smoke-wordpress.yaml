@@ -15,7 +15,7 @@ input:
             provider: github
             repo: dependabot/smoke-tests
             directory: /wordpress
-            commit: 986e34d8765ffeb1ec391a4847faa80885bbe296
+            commit: 8b8011641cc125fee9abeb2b771171da3f05c59a
     credentials:
         - host: github.com
           password: $LOCAL_GITHUB_ACCESS_TOKEN
@@ -31,10 +31,10 @@ output:
                     - file: plugins/hello-dolly/hello.php
                       groups:
                         - plugins
-                      requirement: "1.7.1"
+                      requirement: 1.7.1
                       source:
                         type: plugin
-                  version: "1.7.1"
+                  version: 1.7.1
                 - name: twentytwentyfive
                   requirements:
                     - file: themes/twentytwentyfive/style.css
@@ -50,25 +50,25 @@ output:
     - type: create_pull_request
       expect:
         data:
-            base-commit-sha: 986e34d8765ffeb1ec391a4847faa80885bbe296
+            base-commit-sha: 8b8011641cc125fee9abeb2b771171da3f05c59a
             dependencies:
                 - name: hello-dolly
                   previous-requirements:
                     - file: plugins/hello-dolly/hello.php
                       groups:
                         - plugins
-                      requirement: "1.7.1"
+                      requirement: 1.7.1
                       source:
                         type: plugin
-                  previous-version: "1.7.1"
+                  previous-version: 1.7.1
                   requirements:
                     - file: plugins/hello-dolly/hello.php
                       groups:
                         - plugins
-                      requirement: "1.7.2"
+                      requirement: 1.7.2
                       source:
                         type: plugin
-                  version: "1.7.2"
+                  version: 1.7.2
                   directory: /wordpress
             updated-dependency-files:
                 - content: |
@@ -92,15 +92,17 @@ output:
                   operation: update
                   support_file: false
                   type: file
-            pr-title: Bump hello-dolly from 1.7.1 to 1.7.2
+            pr-title: Bump hello-dolly from 1.7.1 to 1.7.2 in /wordpress
+            pr-body: |
+                Bumps [hello-dolly](https://wordpress.org/plugins/hello-dolly/) from 1.7.1 to 1.7.2.
             commit-message: |-
-                Bump hello-dolly from 1.7.1 to 1.7.2
+                Bump hello-dolly from 1.7.1 to 1.7.2 in /wordpress
 
-                Bumps hello-dolly from 1.7.1 to 1.7.2.
+                Bumps [hello-dolly](https://wordpress.org/plugins/hello-dolly/) from 1.7.1 to 1.7.2.
     - type: create_pull_request
       expect:
         data:
-            base-commit-sha: 986e34d8765ffeb1ec391a4847faa80885bbe296
+            base-commit-sha: 8b8011641cc125fee9abeb2b771171da3f05c59a
             dependencies:
                 - name: twentytwentyfive
                   previous-requirements:
@@ -144,12 +146,14 @@ output:
                   operation: update
                   support_file: false
                   type: file
-            pr-title: Bump twentytwentyfive from 1.4 to 1.5
+            pr-title: Bump twentytwentyfive from 1.4 to 1.5 in /wordpress
+            pr-body: |
+                Bumps [twentytwentyfive](https://wordpress.org/themes/twentytwentyfive/) from 1.4 to 1.5.
             commit-message: |-
-                Bump twentytwentyfive from 1.4 to 1.5
+                Bump twentytwentyfive from 1.4 to 1.5 in /wordpress
 
-                Bumps twentytwentyfive from 1.4 to 1.5.
+                Bumps [twentytwentyfive](https://wordpress.org/themes/twentytwentyfive/) from 1.4 to 1.5.
     - type: mark_as_processed
       expect:
         data:
-            base-commit-sha: 986e34d8765ffeb1ec391a4847faa80885bbe296
+            base-commit-sha: 8b8011641cc125fee9abeb2b771171da3f05c59a
